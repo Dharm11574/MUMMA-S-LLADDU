@@ -1,0 +1,1891 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Mumma's Laddoo — A little sweetness, thoughtfully made</title>
+    <meta name="description"
+        content="Explore traditional Indian laddoos, sweets, snacks and thoughtful gifting from Mumma's Laddoo.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --maroon: #8d2032;
+            --wine: #741b2a;
+            --gold: #c5a13b;
+            --ink: #263447;
+            --cream: #fbf7ef;
+            --paper: #fffdf9;
+            --muted: #6f6b63;
+            --line: #e9e0d1;
+            --green: #52684d;
+            --shadow: 0 14px 40px #38251312
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 100px
+        }
+
+        body {
+            margin: 0;
+            background: var(--paper);
+            color: #211f1b;
+            font-family: "DM Sans", sans-serif
+        }
+
+        button,
+        input,
+        select,
+        textarea {
+            font: inherit
+        }
+
+        button,
+        a {
+            cursor: pointer
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none
+        }
+
+        .announcement {
+            background: var(--maroon);
+            color: white;
+            text-align: center;
+            padding: 10px 16px;
+            font-size: 12px;
+            letter-spacing: .15px
+        }
+
+        .nav {
+            position: sticky;
+            top: 0;
+            z-index: 20;
+            background: #fffdf9f2;
+            backdrop-filter: blur(14px);
+            border-bottom: 1px solid #e9e0d180
+        }
+
+        .nav-inner {
+            max-width: 1320px;
+            margin: auto;
+            display: flex;
+            align-items: center;
+            gap: 28px;
+            padding: 17px 28px
+        }
+
+        .brand {
+            min-width: 190px;
+            color: var(--gold);
+            font-family: "Playfair Display", serif;
+            font-size: 29px;
+            letter-spacing: 3px;
+            line-height: 1
+        }
+
+        .brand small {
+            display: block;
+            font: 8px "DM Sans", sans-serif;
+            letter-spacing: 2px;
+            text-align: center;
+            margin-top: 6px;
+            color: #8b7645
+        }
+
+        .navlinks {
+            display: flex;
+            gap: 22px;
+            align-items: center;
+            flex: 1;
+            font-size: 13px
+        }
+
+        .navlinks a:hover,
+        .footer a:hover {
+            color: var(--gold)
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 10px
+        }
+
+        .iconbtn {
+            border: 1px solid var(--line);
+            background: white;
+            border-radius: 50%;
+            width: 38px;
+            height: 38px;
+            font-size: 17px;
+            position: relative
+        }
+
+        .cart-count {
+            position: absolute;
+            top: -4px;
+            right: -4px;
+            background: var(--maroon);
+            color: white;
+            border-radius: 50%;
+            font-size: 10px;
+            width: 17px;
+            height: 17px;
+            display: grid;
+            place-items: center
+        }
+
+        .mobile-menu {
+            display: none
+        }
+
+        .wrap {
+            max-width: 1320px;
+            margin: auto;
+            padding: 0 28px
+        }
+
+        .hero {
+            background: var(--cream);
+            padding: 52px 0 58px;
+            overflow: hidden
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1.02fr .98fr;
+            gap: 40px;
+            align-items: center;
+            max-width: 1260px;
+            margin: auto;
+            padding: 0 28px
+        }
+
+        .eyebrow {
+            text-transform: uppercase;
+            color: var(--maroon);
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 2.3px
+        }
+
+        .hero h1 {
+            font: 600 clamp(42px, 5.3vw, 72px)/1.08 "Playfair Display", serif;
+            color: var(--ink);
+            margin: 17px 0 20px;
+            letter-spacing: -1.5px
+        }
+
+        .hero p {
+            max-width: 510px;
+            color: #625c53;
+            line-height: 1.8;
+            font-size: 15px
+        }
+
+        .actions {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-top: 28px
+        }
+
+        .btn {
+            border: 1px solid var(--gold);
+            background: var(--gold);
+            color: white;
+            padding: 13px 21px;
+            border-radius: 3px;
+            font-weight: 700;
+            font-size: 12px;
+            letter-spacing: .3px;
+            transition: .2s
+        }
+
+        .btn:hover {
+            background: #ad8b2b;
+            transform: translateY(-1px)
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--maroon);
+            border-color: #c9bda6
+        }
+
+        .btn-dark {
+            background: var(--maroon);
+            border-color: var(--maroon)
+        }
+
+        .hero-art {
+            position: relative;
+            min-height: 390px;
+            border-radius: 45% 45% 4px 4px;
+            overflow: hidden;
+            background: linear-gradient(140deg, #e8d6b9, #c6a783 42%, #ede4d6);
+            display: grid;
+            place-items: center
+        }
+
+        .hero-art:before {
+            content: "";
+            position: absolute;
+            width: 72%;
+            height: 72%;
+            border: 1px solid #fff9;
+            transform: rotate(12deg);
+            border-radius: 50%
+        }
+
+        .hero-jar {
+            position: relative;
+            width: 53%;
+            max-width: 340px;
+            filter: drop-shadow(0 22px 18px #4b301f38);
+            transform: rotate(-3deg)
+        }
+
+        .jar-cap {
+            height: 35px;
+            width: 80%;
+            margin: auto;
+            background: repeating-linear-gradient(90deg, #bba76d 0 4px, #d8c58a 4px 8px);
+            border-radius: 5px 5px 0 0;
+            border: 1px solid #a38b4e
+        }
+
+        .jar-body {
+            height: 260px;
+            border: 4px solid #e9e4d8a8;
+            border-radius: 20px 20px 35px 35px;
+            background: linear-gradient(90deg, #ffffff9c, #d6c4a35c 28%, #ffffff8a 53%, #8d673a22);
+            padding: 45px 12px 12px;
+            position: relative
+        }
+
+        .jar-body:after {
+            content: "";
+            position: absolute;
+            inset: 9px;
+            border-radius: 12px 12px 25px 25px;
+            border: 1px solid #fff9
+        }
+
+        .jar-label {
+            position: relative;
+            z-index: 1;
+            background: #f9edcf;
+            border: 1px solid #bca05c;
+            padding: 22px 8px;
+            text-align: center;
+            color: #6b3829;
+            font-family: "Playfair Display", serif;
+            font-size: 20px;
+            line-height: 1.1
+        }
+
+        .jar-label small {
+            display: block;
+            font: 8px "DM Sans", sans-serif;
+            letter-spacing: 2px;
+            margin-bottom: 8px
+        }
+
+        .hero-note {
+            position: absolute;
+            bottom: 25px;
+            right: 18px;
+            background: #fffdf0e8;
+            padding: 12px 16px;
+            font: italic 16px "Playfair Display", serif;
+            color: var(--ink);
+            box-shadow: var(--shadow)
+        }
+
+        .trust-row {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            padding: 22px 0;
+            border-bottom: 1px solid var(--line);
+            text-align: center
+        }
+
+        .trust-item {
+            font-size: 12px;
+            color: #4d493f
+        }
+
+        .trust-item b {
+            display: block;
+            color: var(--ink);
+            font-size: 13px;
+            margin-top: 6px
+        }
+
+        .trust-icon {
+            font-size: 22px;
+            color: var(--gold)
+        }
+
+        section {
+            padding: 74px 0
+        }
+
+        .section-head {
+            text-align: center;
+            max-width: 680px;
+            margin: 0 auto 36px
+        }
+
+        .section-head h2 {
+            font: 600 clamp(29px, 3vw, 42px)/1.15 "Playfair Display", serif;
+            color: var(--ink);
+            margin: 11px 0 12px
+        }
+
+        .section-head p {
+            color: var(--muted);
+            font-size: 14px;
+            line-height: 1.7;
+            margin: 0
+        }
+
+        .category-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px
+        }
+
+        .category {
+            position: relative;
+            min-height: 215px;
+            overflow: hidden;
+            background: #e6d7c0;
+            display: flex;
+            align-items: end;
+            padding: 18px;
+            border-radius: 3px;
+            isolation: isolate
+        }
+
+        .category:before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(0deg, #241b15c9, transparent 68%);
+            z-index: -0;
+            transition: .3s
+        }
+
+        .category:hover:before {
+            background: linear-gradient(0deg, #241b15de, #241b1520)
+        }
+
+        .category img {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: -1;
+            transition: transform .45s
+        }
+
+        .category:hover img {
+            transform: scale(1.06)
+        }
+
+        .category h3 {
+            color: white;
+            font: 600 21px "Playfair Display", serif;
+            margin: 0;
+            position: relative
+        }
+
+        .category small {
+            display: block;
+            font: 11px "DM Sans", sans-serif;
+            opacity: .85;
+            margin-top: 5px
+        }
+
+        .products-section {
+            background: #f8f3e9
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 18px
+        }
+
+        .product-card {
+            background: #fffdf9;
+            border: 1px solid #eee4d6;
+            transition: .25s;
+            min-width: 0
+        }
+
+        .product-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow)
+        }
+
+        .product-image {
+            height: 245px;
+            background: #e8d9c8;
+            position: relative;
+            overflow: hidden
+        }
+
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform .4s
+        }
+
+        .product-card:hover .product-image img {
+            transform: scale(1.04)
+        }
+
+        .tag {
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            background: #fffdf0e8;
+            color: var(--maroon);
+            padding: 6px 8px;
+            font-size: 9px;
+            letter-spacing: 1px;
+            text-transform: uppercase
+        }
+
+        .product-info {
+            padding: 16px
+        }
+
+        .product-info h3 {
+            font: 600 18px "Playfair Display", serif;
+            margin: 0 0 8px;
+            color: var(--ink)
+        }
+
+        .product-info p {
+            font-size: 11px;
+            color: var(--muted);
+            margin: 0 0 13px
+        }
+
+        .price {
+            font-weight: 700;
+            color: #24211b;
+            font-size: 15px
+        }
+
+        .product-actions {
+            display: flex;
+            gap: 8px;
+            margin-top: 15px
+        }
+
+        .product-actions .btn {
+            flex: 1;
+            padding: 10px 8px
+        }
+
+        .mini-select {
+            border: 1px solid var(--line);
+            background: #fffdf9;
+            padding: 8px;
+            font-size: 11px;
+            max-width: 100%
+        }
+
+        .quality {
+            background: var(--cream)
+        }
+
+        .quality-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 28px
+        }
+
+        .quality-card {
+            text-align: center;
+            padding: 12px
+        }
+
+        .quality-card .qicon {
+            width: 60px;
+            height: 60px;
+            border: 1px solid #d8c28d;
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+            margin: 0 auto 18px;
+            font-size: 23px;
+            color: var(--gold)
+        }
+
+        .quality-card h3 {
+            font: 600 19px "Playfair Display", serif;
+            color: var(--ink);
+            margin: 0 0 9px
+        }
+
+        .quality-card p {
+            font-size: 12px;
+            line-height: 1.8;
+            color: var(--muted);
+            margin: 0
+        }
+
+        .story-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 54px;
+            align-items: center
+        }
+
+        .story-photos {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 13px;
+            align-items: center
+        }
+
+        .story-photos img {
+            width: 100%;
+            height: 310px;
+            object-fit: cover
+        }
+
+        .story-photos img:first-child {
+            margin-top: 30px
+        }
+
+        .story-copy h2 {
+            font: 600 clamp(32px, 4vw, 48px)/1.12 "Playfair Display", serif;
+            color: var(--ink);
+            margin: 12px 0 18px
+        }
+
+        .story-copy p {
+            font-size: 14px;
+            line-height: 1.9;
+            color: var(--muted)
+        }
+
+        .story-copy .btn {
+            margin-top: 13px
+        }
+
+        .detail {
+            background: #f9f5ed
+        }
+
+        .detail-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 55px;
+            align-items: start
+        }
+
+        .gallery-main {
+            height: 520px;
+            background: #e7d8c6;
+            position: relative;
+            overflow: hidden
+        }
+
+        .gallery-main img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            cursor: zoom-in
+        }
+
+        .zoom-label {
+            position: absolute;
+            bottom: 12px;
+            right: 12px;
+            background: #fffdf0df;
+            padding: 8px 10px;
+            font-size: 11px
+        }
+
+        .gallery-thumbs {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+            margin-top: 10px
+        }
+
+        .gallery-thumbs button {
+            padding: 0;
+            border: 2px solid transparent;
+            background: none;
+            height: 90px;
+            overflow: hidden
+        }
+
+        .gallery-thumbs button.active {
+            border-color: var(--gold)
+        }
+
+        .gallery-thumbs img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover
+        }
+
+        .crumb {
+            font-size: 11px;
+            color: #857b6d;
+            margin-bottom: 15px
+        }
+
+        .detail-copy h2 {
+            font: 600 36px/1.15 "Playfair Display", serif;
+            color: var(--ink);
+            margin: 0 0 10px
+        }
+
+        .rating {
+            color: #bd9630;
+            font-size: 13px
+        }
+
+        .rating span {
+            color: var(--muted);
+            margin-left: 7px;
+            font-size: 11px
+        }
+
+        .detail-price {
+            font-size: 24px;
+            font-weight: 700;
+            margin: 20px 0 6px
+        }
+
+        .subnote {
+            font-size: 11px;
+            color: var(--muted);
+            line-height: 1.8
+        }
+
+        .option-label {
+            display: block;
+            font-weight: 700;
+            font-size: 12px;
+            margin: 20px 0 9px
+        }
+
+        .weight-options {
+            display: flex;
+            gap: 9px;
+            flex-wrap: wrap
+        }
+
+        .weight-options button {
+            padding: 10px 16px;
+            border: 1px solid #d8cdbb;
+            background: #fffdf9;
+            font-size: 12px
+        }
+
+        .weight-options button.active {
+            border-color: var(--maroon);
+            background: #f5e7e6;
+            color: var(--maroon)
+        }
+
+        .stock {
+            font-size: 12px;
+            color: var(--green);
+            margin: 17px 0
+        }
+
+        .buy-row {
+            display: flex;
+            gap: 10px;
+            align-items: stretch;
+            margin: 18px 0
+        }
+
+        .qty {
+            display: flex;
+            border: 1px solid #d8cdbb;
+            align-items: center;
+            min-width: 110px;
+            justify-content: space-between
+        }
+
+        .qty button {
+            border: 0;
+            background: none;
+            padding: 10px 12px
+        }
+
+        .qty span {
+            min-width: 16px;
+            text-align: center;
+            font-size: 13px
+        }
+
+        .buy-row .btn {
+            flex: 1
+        }
+
+        .benefit-chips {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            padding: 18px 0;
+            border-top: 1px solid var(--line);
+            border-bottom: 1px solid var(--line);
+            font-size: 10px;
+            color: #645a4a
+        }
+
+        .benefit-chips span {
+            background: #f2eadb;
+            padding: 8px 10px
+        }
+
+        .accordions {
+            margin-top: 14px
+        }
+
+        .accordion {
+            border-bottom: 1px solid var(--line)
+        }
+
+        .accordion summary {
+            list-style: none;
+            display: flex;
+            justify-content: space-between;
+            cursor: pointer;
+            padding: 16px 0;
+            font-size: 12px;
+            font-weight: 700
+        }
+
+        .accordion summary::-webkit-details-marker {
+            display: none
+        }
+
+        .accordion summary:after {
+            content: "+";
+            font-size: 17px;
+            color: var(--gold)
+        }
+
+        .accordion[open] summary:after {
+            content: "−"
+        }
+
+        .accordion p {
+            font-size: 12px;
+            line-height: 1.8;
+            color: var(--muted);
+            padding: 0 0 14px;
+            margin: 0
+        }
+
+        .reviews {
+            background: #fffdf9
+        }
+
+        .reviews-grid {
+            display: grid;
+            grid-template-columns: 280px 1fr;
+            gap: 42px
+        }
+
+        .review-summary {
+            padding: 24px;
+            background: var(--cream);
+            height: max-content
+        }
+
+        .big-rating {
+            font: 600 48px "Playfair Display", serif;
+            color: var(--ink)
+        }
+
+        .dist-row {
+            display: grid;
+            grid-template-columns: 44px 1fr 25px;
+            gap: 8px;
+            align-items: center;
+            font-size: 10px;
+            margin: 12px 0
+        }
+
+        .bar {
+            height: 6px;
+            background: #e8dfd1
+        }
+
+        .bar i {
+            display: block;
+            height: 100%;
+            background: var(--gold)
+        }
+
+        .review-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 16px
+        }
+
+        .review-top select {
+            padding: 9px;
+            border: 1px solid var(--line);
+            background: white;
+            font-size: 11px
+        }
+
+        .review-list {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 14px
+        }
+
+        .review-card {
+            border: 1px solid var(--line);
+            padding: 20px
+        }
+
+        .review-card h4 {
+            font: 600 17px "Playfair Display", serif;
+            margin: 10px 0 7px
+        }
+
+        .review-card p {
+            font-size: 12px;
+            line-height: 1.7;
+            color: var(--muted)
+        }
+
+        .review-meta {
+            font-size: 10px;
+            color: #867d70
+        }
+
+        .verified {
+            color: var(--green);
+            font-size: 10px;
+            font-weight: 700
+        }
+
+        .faq {
+            background: #f6f0e5
+        }
+
+        .faq-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0 45px
+        }
+
+        .faq details {
+            border-bottom: 1px solid #ddd1bd
+        }
+
+        .faq summary {
+            padding: 18px 0;
+            cursor: pointer;
+            list-style: none;
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            font-weight: 600;
+            font-size: 13px
+        }
+
+        .faq summary::-webkit-details-marker {
+            display: none
+        }
+
+        .faq summary:after {
+            content: "+";
+            font-size: 18px;
+            color: var(--gold)
+        }
+
+        .faq details[open] summary:after {
+            content: "−"
+        }
+
+        .faq details p {
+            font-size: 12px;
+            color: var(--muted);
+            line-height: 1.8;
+            margin: 0;
+            padding: 0 20px 18px 0
+        }
+
+        .range-strip {
+            background: var(--maroon);
+            color: white;
+            padding: 24px 0
+        }
+
+        .strip-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            text-align: center
+        }
+
+        .strip-grid div {
+            font-size: 12px
+        }
+
+        .strip-grid span {
+            font-size: 21px;
+            display: block;
+            margin-bottom: 8px;
+            color: #e2c97f
+        }
+
+        .footer {
+            background: #211e1a;
+            color: #f5eee2;
+            padding: 46px 0 20px
+        }
+
+        .footer-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 27px;
+            border-bottom: 1px solid #c5a13b80;
+            margin-bottom: 30px
+        }
+
+        .footer .brand {
+            color: #d5b55e
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 30px
+        }
+
+        .footer h4 {
+            font-size: 12px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            color: #d8bb6a;
+            margin: 0 0 17px
+        }
+
+        .footer a,
+        .footer p {
+            display: block;
+            color: #d5cabb;
+            font-size: 11px;
+            line-height: 2.2;
+            margin: 0
+        }
+
+        .newsletter {
+            display: flex;
+            margin-top: 12px
+        }
+
+        .newsletter input {
+            width: 100%;
+            min-width: 0;
+            padding: 12px;
+            border: 1px solid #776e5c;
+            background: #302c26;
+            color: white;
+            font-size: 11px
+        }
+
+        .newsletter button {
+            border: 0;
+            background: var(--gold);
+            color: white;
+            padding: 0 13px;
+            font-size: 11px
+        }
+
+        .footer-bottom {
+            border-top: 1px solid #ffffff24;
+            margin-top: 35px;
+            padding-top: 18px;
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            flex-wrap: wrap;
+            color: #a99e8d;
+            font-size: 10px
+        }
+
+        .sticky-buy {
+            position: fixed;
+            z-index: 30;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: #fffdf9f5;
+            backdrop-filter: blur(12px);
+            border-top: 1px solid var(--line);
+            padding: 10px max(22px, calc((100vw - 1280px)/2));
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            box-shadow: 0 -8px 30px #24160b12
+        }
+
+        .sticky-product {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex: 1;
+            min-width: 0
+        }
+
+        .sticky-product img {
+            width: 44px;
+            height: 44px;
+            object-fit: cover
+        }
+
+        .sticky-product b {
+            font: 600 14px "Playfair Display", serif;
+            display: block;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis
+        }
+
+        .sticky-product small {
+            font-size: 10px;
+            color: var(--muted)
+        }
+
+        .sticky-buy .qty {
+            min-width: 90px
+        }
+
+        .sticky-buy .btn {
+            white-space: nowrap
+        }
+
+        .toast {
+            position: fixed;
+            right: 20px;
+            bottom: 95px;
+            background: #283b2b;
+            color: white;
+            padding: 14px 18px;
+            box-shadow: var(--shadow);
+            z-index: 50;
+            font-size: 12px;
+            opacity: 0;
+            transform: translateY(8px);
+            pointer-events: none;
+            transition: .25s
+        }
+
+        .toast.show {
+            opacity: 1;
+            transform: translateY(0)
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: #19140fd1;
+            z-index: 60;
+            align-items: center;
+            justify-content: center;
+            padding: 20px
+        }
+
+        .modal.open {
+            display: flex
+        }
+
+        .modal-card {
+            background: var(--paper);
+            padding: 30px;
+            max-width: 500px;
+            width: 100%;
+            max-height: 90vh;
+            overflow: auto;
+            position: relative
+        }
+
+        .modal-card h3 {
+            font: 600 28px "Playfair Display", serif;
+            color: var(--ink);
+            margin-top: 0
+        }
+
+        .close {
+            position: absolute;
+            right: 14px;
+            top: 12px;
+            border: 0;
+            background: none;
+            font-size: 22px
+        }
+
+        .field {
+            display: block;
+            margin: 12px 0;
+            font-size: 11px;
+            font-weight: 700
+        }
+
+        .field input,
+        .field textarea {
+            display: block;
+            width: 100%;
+            padding: 12px;
+            border: 1px solid var(--line);
+            margin-top: 6px;
+            background: white
+        }
+
+        .field textarea {
+            min-height: 90px
+        }
+
+        .small-note {
+            font-size: 10px;
+            color: var(--muted);
+            line-height: 1.7
+        }
+
+        .backtop {
+            position: fixed;
+            bottom: 84px;
+            right: 20px;
+            width: 38px;
+            height: 38px;
+            border: 0;
+            border-radius: 50%;
+            background: var(--gold);
+            color: white;
+            font-size: 18px;
+            z-index: 25
+        }
+
+        @media(max-width:950px) {
+            .navlinks {
+                gap: 12px
+            }
+
+            .brand {
+                min-width: 155px;
+                font-size: 25px
+            }
+
+            .hero-grid {
+                gap: 25px
+            }
+
+            .category-grid {
+                grid-template-columns: repeat(2, 1fr)
+            }
+
+            .product-grid {
+                grid-template-columns: repeat(2, 1fr)
+            }
+
+            .quality-grid {
+                grid-template-columns: repeat(2, 1fr)
+            }
+
+            .detail-grid {
+                gap: 28px
+            }
+
+            .gallery-main {
+                height: 430px
+            }
+
+            .footer-grid {
+                grid-template-columns: repeat(2, 1fr)
+            }
+
+            .sticky-product {
+                display: none
+            }
+
+            .story-grid {
+                gap: 30px
+            }
+        }
+
+        @media(max-width:680px) {
+            .announcement {
+                font-size: 10px
+            }
+
+            .nav-inner {
+                padding: 13px 16px;
+                gap: 12px;
+                justify-content: space-between
+            }
+
+            .brand {
+                min-width: auto;
+                font-size: 23px
+            }
+
+            .brand small {
+                font-size: 7px
+            }
+
+            .navlinks {
+                display: none
+            }
+
+            .mobile-menu {
+                display: block
+            }
+
+            .wrap {
+                padding: 0 16px
+            }
+
+            .hero {
+                padding: 34px 0
+            }
+
+            .hero-grid {
+                grid-template-columns: 1fr;
+                padding: 0 18px
+            }
+
+            .hero h1 {
+                font-size: 44px
+            }
+
+            .hero-art {
+                min-height: 310px;
+                max-height: 330px
+            }
+
+            .jar-body {
+                height: 205px;
+                padding-top: 28px
+            }
+
+            .jar-label {
+                padding: 17px 5px;
+                font-size: 17px
+            }
+
+            .trust-row {
+                gap: 8px
+            }
+
+            .trust-item {
+                font-size: 10px
+            }
+
+            .trust-item b {
+                font-size: 11px
+            }
+
+            .trust-icon {
+                font-size: 19px
+            }
+
+            section {
+                padding: 52px 0
+            }
+
+            .section-head {
+                margin-bottom: 25px
+            }
+
+            .category-grid {
+                gap: 10px
+            }
+
+            .category {
+                min-height: 160px;
+                padding: 12px
+            }
+
+            .category h3 {
+                font-size: 17px
+            }
+
+            .product-grid {
+                gap: 10px
+            }
+
+            .product-image {
+                height: 190px
+            }
+
+            .product-info {
+                padding: 12px
+            }
+
+            .product-info h3 {
+                font-size: 16px
+            }
+
+            .product-actions {
+                flex-direction: column
+            }
+
+            .product-actions .btn {
+                width: 100%
+            }
+
+            .quality-grid {
+                gap: 14px
+            }
+
+            .quality-card {
+                padding: 8px 4px
+            }
+
+            .quality-card h3 {
+                font-size: 17px
+            }
+
+            .story-grid {
+                grid-template-columns: 1fr;
+                gap: 28px
+            }
+
+            .story-photos img {
+                height: 220px
+            }
+
+            .detail-grid {
+                grid-template-columns: 1fr;
+                gap: 24px
+            }
+
+            .gallery-main {
+                height: 390px
+            }
+
+            .gallery-thumbs button {
+                height: 70px
+            }
+
+            .detail-copy h2 {
+                font-size: 31px
+            }
+
+            .buy-row {
+                flex-wrap: wrap
+            }
+
+            .buy-row .qty {
+                flex: 0 0 100px
+            }
+
+            .buy-row .btn {
+                min-width: calc(50% - 60px);
+                padding: 12px 8px
+            }
+
+            .reviews-grid {
+                grid-template-columns: 1fr;
+                gap: 20px
+            }
+
+            .review-list {
+                grid-template-columns: 1fr
+            }
+
+            .faq-grid {
+                grid-template-columns: 1fr
+            }
+
+            .strip-grid {
+                grid-template-columns: 1fr;
+                gap: 18px
+            }
+
+            .footer-top {
+                align-items: flex-start;
+                gap: 18px;
+                flex-direction: column
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 25px 18px
+            }
+
+            .footer h4 {
+                font-size: 10px
+            }
+
+            .footer a,
+            .footer p {
+                font-size: 10px
+            }
+
+            .sticky-buy {
+                padding: 9px 12px;
+                gap: 7px
+            }
+
+            .sticky-buy .qty {
+                min-width: 75px
+            }
+
+            .sticky-buy .qty button {
+                padding: 9px
+            }
+
+            .sticky-buy .btn {
+                padding: 12px 10px;
+                font-size: 10px
+            }
+
+            .backtop {
+                bottom: 77px;
+                right: 12px
+            }
+
+            .toast {
+                right: 12px;
+                bottom: 78px;
+                left: 12px;
+                text-align: center
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="announcement">A little sweetness for every occasion · Orders are fulfilled according to confirmed
+        serviceability and product availability</div>
+    <header class="nav">
+        <div class="nav-inner">
+            <a class="brand" href="#home">MUMMA'S<small>L A D D O O</small></a>
+            <nav class="navlinks"><a href="#range">Shop All</a><a href="#products">Laddoos</a><a
+                    href="#range">Namkeen</a><a href="#story">Our Story</a><a href="#faq">FAQs</a></nav>
+            <div class="nav-actions"><button class="iconbtn mobile-menu"
+                    onclick="document.querySelector('#range').scrollIntoView()">☰</button><button class="iconbtn"
+                    aria-label="Go to products"
+                    onclick="document.querySelector('#products').scrollIntoView()">⌕</button><button class="iconbtn"
+                    aria-label="Cart" onclick="openCart()">♧<span class="cart-count" id="cartCount">0</span></button>
+            </div>
+        </div>
+    </header>
+    <main>
+        <section class="hero" id="home">
+            <div class="hero-grid">
+                <div>
+                    <div class="eyebrow">Tradition, wrapped with care</div>
+                    <h1>A little sweetness.<br>A lot of heart.</h1>
+                    <p>Discover laddoos and Indian favourites inspired by familiar flavours, thoughtful ingredients and
+                        the joy of sharing something special.</p>
+                    <div class="actions"><a class="btn" href="#products">SHOP LADDOOS</a><a class="btn btn-outline"
+                            href="#story">OUR STORY</a></div>
+                    <div class="trust-row">
+                        <div class="trust-item"><span class="trust-icon">✦</span><b>Thoughtful Selection</b></div>
+                        <div class="trust-item"><span class="trust-icon">♧</span><b>Careful Packaging</b></div>
+                        <div class="trust-item"><span class="trust-icon">⌂</span><b>Serviceable Areas</b></div>
+                    </div>
+                </div>
+                <div class="hero-art" aria-label="Decorative illustration of a premium laddoo jar">
+                    <div class="hero-jar">
+                        <div class="jar-cap"></div>
+                        <div class="jar-body">
+                            <div class="jar-label"><small>MUMMA'S</small>DRY FRUIT<br>LADDU</div>
+                        </div>
+                    </div>
+                    <div class="hero-note">Made for sharing moments</div>
+                </div>
+            </div>
+        </section>
+        <section id="range">
+            <div class="wrap">
+                <div class="section-head">
+                    <div class="eyebrow">Explore our collection</div>
+                    <h2>Shop Our Snack Range</h2>
+                    <p>Find a favourite for everyday treats, tea-time pauses and thoughtful gifting.</p>
+                </div>
+                <div class="category-grid" id="categoryGrid"></div>
+            </div>
+        </section>
+        <section class="products-section" id="products">
+            <div class="wrap">
+                <div class="section-head">
+                    <div class="eyebrow">A Mumma's favourite</div>
+                    <h2>Little Bites, Big Comfort</h2>
+                    <p>Explore our featured laddoos. Select a pack size to see its current demo price.</p>
+                </div>
+                <div class="product-grid" id="productGrid"></div>
+            </div>
+        </section>
+        <section class="quality">
+            <div class="wrap">
+                <div class="section-head">
+                    <div class="eyebrow">Our promise</div>
+                    <h2>Elevating The Culinary Experience</h2>
+                    <p>Traditional Inspiration, Thoughtful Preparation.</p>
+                </div>
+                <div class="quality-grid">
+                    <div class="quality-card">
+                        <div class="qicon">✧</div>
+                        <h3>Quality Assurance</h3>
+                        <p>Carefully selected ingredients and attention to product quality.</p>
+                    </div>
+                    <div class="quality-card">
+                        <div class="qicon">❋</div>
+                        <h3>Purity in Every Bite</h3>
+                        <p>Discover the natural taste of thoughtfully prepared sweets.</p>
+                    </div>
+                    <div class="quality-card">
+                        <div class="qicon">♧</div>
+                        <h3>Crafting Authenticity</h3>
+                        <p>Inspired by traditional Indian sweet-making and flavours.</p>
+                    </div>
+                    <div class="quality-card">
+                        <div class="qicon">✦</div>
+                        <h3>Excellence</h3>
+                        <p>Committed to delivering a delightful customer experience.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section id="story">
+            <div class="wrap story-grid">
+                <div class="story-photos"><img
+                        src="https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=700&q=85"
+                        alt="Indian snacks being prepared"><img
+                        src="https://images.unsplash.com/photo-1605197161470-5d7c2f0f7a5c?auto=format&fit=crop&w=700&q=85"
+                        alt="Traditional sweets arranged for sharing"></div>
+                <div class="story-copy">
+                    <div class="eyebrow">A story of familiar flavours</div>
+                    <h2>Quality That Delights, In Every Bite.</h2>
+                    <p>At Mumma's Laddoo, we celebrate the traditional taste of Indian sweets. Our collection brings
+                        together thoughtfully selected ingredients, traditional inspiration and attractive presentation.
+                    </p>
+                    <p>From dry-fruit laddoos to special seed-based varieties, discover sweets made for everyday
+                        celebrations and special moments.</p><a class="btn" href="#faq">DISCOVER OUR STORY</a>
+                </div>
+            </div>
+        </section>
+        <section class="detail" id="product-detail">
+            <div class="wrap detail-grid">
+                <div>
+                    <div class="gallery-main"><img id="mainGalleryImage"
+                            src="https://images.unsplash.com/photo-1605197161470-5d7c2f0f7a5c?auto=format&fit=crop&w=1000&q=90"
+                            alt="Dry fruit laddoo product presentation" onclick="zoomImage()"><span class="zoom-label">⌕
+                            Click to zoom</span></div>
+                    <div class="gallery-thumbs" id="galleryThumbs"></div>
+                </div>
+                <div class="detail-copy">
+                    <div class="crumb">Home / Laddoos / <span id="detailCrumb">Dry Fruit Laddu</span></div>
+                    <h2 id="detailName">Dry Fruit Laddu</h2>
+                    <div class="rating">★★★★★ <span>Ratings and reviews will appear when verified reviews are
+                            available</span></div>
+                    <div class="detail-price" id="detailPrice">₹ —</div>
+                    <div class="subnote">Taxes and delivery charges, if applicable, are calculated at checkout. Delivery
+                        estimate is confirmed after the delivery PIN code is checked.</div><label
+                        class="option-label">Choose pack size</label>
+                    <div class="weight-options" id="weightOptions"></div>
+                    <div class="stock" id="stockText">Availability is subject to confirmation.</div>
+                    <div class="buy-row">
+                        <div class="qty"><button onclick="changeQty(-1)">−</button><span id="qtyValue">1</span><button
+                                onclick="changeQty(1)">+</button></div><button class="btn"
+                            onclick="addCurrentToCart()">ADD TO CART</button><button class="btn btn-dark"
+                            onclick="buyNow()">BUY IT NOW</button>
+                    </div>
+                    <div class="benefit-chips"><span>✧ Thoughtfully selected</span><span>♧ Carefully
+                            packed</span><span>⌂ Delivery serviceability checked</span></div>
+                    <div class="accordions">
+                        <details class="accordion" open>
+                            <summary>Product Details</summary>
+                            <p>A traditional-inspired laddoo selection. Product description, net weight, SKU and stock
+                                must be confirmed against the live product record before launch.</p>
+                        </details>
+                        <details class="accordion">
+                            <summary>Ingredients & Allergens</summary>
+                            <p>Ingredient and allergen information should be populated from the approved product label.
+                                Do not rely on this demo page for dietary or allergy decisions.</p>
+                        </details>
+                        <details class="accordion">
+                            <summary>Storage Instructions</summary>
+                            <p>Follow the storage instructions printed on the confirmed product packaging. Keep the
+                                published instructions consistent with the product's approved label.</p>
+                        </details>
+                        <details class="accordion">
+                            <summary>Shipping & Returns</summary>
+                            <p>Shipping eligibility, delivery estimates and return/refund eligibility depend on the
+                                published business policy and serviceable PIN code. Confirm the policy before launch.
+                            </p>
+                        </details>
+                        <details class="accordion">
+                            <summary>May We Help?</summary>
+                            <p>Customer support contact details should be configured by the business in the admin
+                                dashboard.</p>
+                        </details>
+                        <details class="accordion">
+                            <summary>Frequently Asked Questions</summary>
+                            <p>See the FAQ section below for general ordering information. Final answers should be
+                                reviewed against actual business policies.</p>
+                        </details>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section class="reviews" id="reviews">
+            <div class="wrap">
+                <div class="section-head">
+                    <div class="eyebrow">From our customers</div>
+                    <h2>Customer Reviews</h2>
+                    <p>Only approved reviews from a verified purchase workflow should be published here.</p>
+                </div>
+                <div class="reviews-grid">
+                    <div class="review-summary">
+                        <div class="big-rating">— <span style="font:12px 'DM Sans';color:#777">/ 5</span></div>
+                        <p class="small-note">No published reviews yet. Verified customer feedback will appear here
+                            after moderation.</p>
+                        <div class="dist-row"><span>5 stars</span>
+                            <div class="bar"><i style="width:0%"></i></div><span>0</span>
+                        </div>
+                        <div class="dist-row"><span>4 stars</span>
+                            <div class="bar"><i style="width:0%"></i></div><span>0</span>
+                        </div>
+                        <div class="dist-row"><span>3 stars</span>
+                            <div class="bar"><i style="width:0%"></i></div><span>0</span>
+                        </div>
+                        <div class="dist-row"><span>2 stars</span>
+                            <div class="bar"><i style="width:0%"></i></div><span>0</span>
+                        </div>
+                        <div class="dist-row"><span>1 star</span>
+                            <div class="bar"><i style="width:0%"></i></div><span>0</span>
+                        </div><button class="btn btn-outline" onclick="openReview()">WRITE A REVIEW</button>
+                    </div>
+                    <div>
+                        <div class="review-top"><b>Published reviews</b><select id="reviewSort"
+                                onchange="sortReviews()">
+                                <option>Most Recent</option>
+                                <option>Highest Rated</option>
+                                <option>Lowest Rated</option>
+                            </select></div>
+                        <div class="review-list" id="reviewList">
+                            <div class="review-card">
+                                <div class="review-meta">Awaiting verified customer feedback</div>
+                                <h4>Your experience matters</h4>
+                                <p>Reviews submitted by eligible customers will be displayed after verification and
+                                    admin moderation. No sample or fabricated reviews are shown.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section class="faq" id="faq">
+            <div class="wrap">
+                <div class="section-head">
+                    <div class="eyebrow">Here to help</div>
+                    <h2>Frequently Asked Questions</h2>
+                    <p>General guidance below is intentionally cautious until official policies are configured.</p>
+                </div>
+                <div class="faq-grid" id="faqGrid"></div>
+            </div>
+        </section>
+        <div class="range-strip">
+            <div class="wrap strip-grid">
+                <div><span>✧</span>Carefully Selected Ingredients</div>
+                <div><span>◷</span>Verified Product Shelf Life</div>
+                <div><span>⌖</span>Delivery Across Available Service Areas</div>
+            </div>
+        </div>
+    </main>
+    <footer class="footer" id="footer">
+        <div class="wrap">
+            <div class="footer-top"><a class="brand" href="#home">MUMMA'S<small>L A D D O O</small></a><span
+                    style="font:italic 18px 'Playfair Display';color:#d8bb6a">A little sweetness, shared with
+                    love.</span></div>
+            <div class="footer-grid">
+                <div>
+                    <h4>Our Range</h4><a href="#products">All Products</a><a href="#products">Laddoos</a><a
+                        href="#range">Dry Fruits</a><a href="#range">Traditional Sweets</a><a
+                        href="#range">Namkeen</a><a href="#range">Indian Biscotti</a><a href="#range">Indian
+                        Bakery</a><a href="#range">Tea Time Snacks</a><a href="#range">Gift Hampers</a>
+                </div>
+                <div>
+                    <h4>About Us</h4><a href="#story">Our Story</a><a href="#products">Our Products</a><a
+                        href="#story">Our Values</a><a href="mailto:hello@mummasladdoo.example">Contact Us (configure
+                        email)</a><a href="#footer">Wholesale Orders</a>
+                </div>
+                <div>
+                    <h4>Legal</h4><a href="#footer"
+                        onclick="showToast('Add the approved Terms & Conditions page URL in site settings.')">Terms &
+                        Conditions</a><a href="#footer"
+                        onclick="showToast('Add the approved Shipping Policy page URL in site settings.')">Shipping
+                        Policy</a><a href="#footer"
+                        onclick="showToast('Add the approved Return & Refund Policy page URL in site settings.')">Return
+                        & Refund Policy</a><a href="#footer"
+                        onclick="showToast('Add the approved Cancellation Policy page URL in site settings.')">Cancellation
+                        Policy</a><a href="#footer"
+                        onclick="showToast('Add the approved Privacy Policy page URL in site settings.')">Privacy
+                        Policy</a>
+                </div>
+                <div>
+                    <h4>We'd Be Happy To Assist You!</h4>
+                    <p>Email: configure business email</p>
+                    <p>Phone: configure support number</p>
+                    <p>Business address: configure registered address</p>
+                    <p>Support timings: configure actual timings</p>
+                    <h4 style="margin-top:18px">Stay Connected With Mumma's Laddoo</h4>
+                    <form class="newsletter" id="newsletterForm"><input id="newsletterEmail" type="email"
+                            placeholder="Your email address" required aria-label="Email address"><button>JOIN</button>
+                    </form>
+                    <p id="newsletterMessage" aria-live="polite"></p>
+                </div>
+            </div>
+            <div class="footer-bottom"><span>© <span id="year"></span> Mumma's Laddoo. All rights
+                    reserved.</span><span>UPI · Debit / Credit Cards · Payment methods subject to checkout
+                    configuration</span><span><a href="#home">Instagram</a> · <a href="#home">Facebook</a> · <a
+                        href="#home">YouTube</a> · <a href="#home">WhatsApp</a></span></div>
+        </div>
+    </footer>
+    <div class="sticky-buy" id="stickyBuy">
+        <div class="sticky-product"><img id="stickyImage"
+                src="https://images.unsplash.com/photo-1605197161470-5d7c2f0f7a5c?auto=format&fit=crop&w=120&q=75"
+                alt="">
+            <div><b id="stickyName">Dry Fruit Laddu</b><small id="stickyWeight">250g · ₹ —</small></div>
+        </div>
+        <div class="qty"><button onclick="changeQty(-1)">−</button><span id="stickyQty">1</span><button
+                onclick="changeQty(1)">+</button></div><button class="btn" onclick="addCurrentToCart()">ADD TO
+            CART</button><button class="btn btn-dark" onclick="buyNow()">BUY NOW</button>
+    </div>
+    <button class="backtop" aria-label="Back to top" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <div class="modal" id="cartModal">
+        <div class="modal-card"><button class="close" onclick="closeModal('cartModal')">×</button>
+            <h3>Your Cart</h3>
+            <div id="cartContents"></div>
+            <p class="small-note">Demo cart only. Connect Supabase, inventory validation and Razorpay before accepting
+                real orders.</p><button class="btn btn-dark" style="width:100%;margin-top:12px"
+                onclick="checkout()">CONTINUE TO CHECKOUT</button>
+        </div>
+    </div>
+    <div class="modal" id="reviewModal">
+        <div class="modal-card"><button class="close" onclick="closeModal('reviewModal')">×</button>
+            <h3>Share your experience</h3>
+            <p class="small-note">Review submission is disabled until customer identity and eligible purchase can be
+                verified by the backend.</p><label class="field">Rating<select id="reviewRating">
+                    <option>5</option>
+                    <option>4</option>
+                    <option>3</option>
+                    <option>2</option>
+                    <option>1</option>
+                </select></label><label class="field">Review title<input id="reviewTitle"
+                    placeholder="A short title"></label><label class="field">Your review<textarea id="reviewDescription"
+                    placeholder="Tell us about your experience"></textarea></label><label class="field">Optional
+                photo<input type="file" accept="image/*" disabled></label><button class="btn"
+                onclick="showToast('Connect authenticated purchase verification and review moderation to enable submissions.')">SUBMIT
+                FOR VERIFICATION</button>
+        </div>
+    </div>
+    <div class="modal" id="zoomModal">
+        <div class="modal-card" style="max-width:850px;padding:10px"><button class="close"
+                onclick="closeModal('zoomModal')">×</button><img id="zoomedImage"
+                style="width:100%;max-height:80vh;object-fit:contain" alt="Zoomed product image"></div>
+    </div>
+    <script>
+        const categories = [
+            ["South Indian Special", "https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=700&q=80", "Explore regional favourites"],
+            ["Indian Bakery", "https://images.unsplash.com/photo-1608198093002-ad4e005484df?auto=format&fit=crop&w=700&q=80", "Baked treats"],
+            ["Indian Biscotti", "https://images.unsplash.com/photo-1558961363-fa8fdf82db35?auto=format&fit=crop&w=700&q=80", "Crunchy with tea"],
+            ["Tea Time Snacks", "https://images.unsplash.com/photo-1599599810694-b5ac4ddc2d3c?auto=format&fit=crop&w=700&q=80", "For the chai break"],
+            ["North Indian Special", "https://images.unsplash.com/photo-1605197161470-5d7c2f0f7a5c?auto=format&fit=crop&w=700&q=80", "Classic favourites"],
+            ["Namkeen", "https://images.unsplash.com/photo-1626132647523-66f5bf380027?auto=format&fit=crop&w=700&q=80", "Savoury bites"],
+            ["Traditional Sweets", "https://images.unsplash.com/photo-1601303516534-5d4f8e8c4c91?auto=format&fit=crop&w=700&q=80", "Sweet traditions"],
+            ["Dry Fruit Collection", "https://images.unsplash.com/photo-1604495772376-9657f0035eb5?auto=format&fit=crop&w=700&q=80", "Thoughtful gifting"]
+        ];
+        const products = [
+            { id: "dry-fruit", name: "Dry Fruit Laddu", image: "https://images.unsplash.com/photo-1605197161470-5d7c2f0f7a5c?auto=format&fit=crop&w=800&q=85", category: "Laddoos", tag: "Signature", variants: [{ weight: "250g", price: 299, sku: "ML-DF-250", stock: 12 }, { weight: "500g", price: 575, sku: "ML-DF-500", stock: 8 }, { weight: "1kg", price: 1099, sku: "ML-DF-1K", stock: 4 }] },
+            { id: "gond", name: "Gond Laddu", image: "https://images.unsplash.com/photo-1601303516534-5d4f8e8c4c91?auto=format&fit=crop&w=800&q=85", category: "Laddoos", tag: "Traditional", variants: [{ weight: "250g", price: 275, sku: "ML-GD-250", stock: 7 }, { weight: "500g", price: 525, sku: "ML-GD-500", stock: 5 }] },
+            { id: "ragi", name: "Ragi Laddu", image: "https://images.unsplash.com/photo-1604495772376-9657f0035eb5?auto=format&fit=crop&w=800&q=85", category: "Laddoos", tag: "Millet favourite", variants: [{ weight: "250g", price: 260, sku: "ML-RG-250", stock: 9 }, { weight: "500g", price: 495, sku: "ML-RG-500", stock: 4 }] },
+            { id: "flax", name: "Flax Seed Laddu", image: "https://images.unsplash.com/photo-1601303516534-5d4f8e8c4c91?auto=format&fit=crop&w=800&q=85", category: "Laddoos", tag: "Seed selection", variants: [{ weight: "250g", price: 280, sku: "ML-FS-250", stock: 6 }, { weight: "500g", price: 535, sku: "ML-FS-500", stock: 3 }] }
+        ];
+        const faqItems = [
+            ["Do you offer a return or refund policy?", "Please review the official Return & Refund Policy before ordering. The business must publish its approved policy here; this demo does not determine eligibility."],
+            ["How much time does delivery take?", "Delivery estimates depend on the destination PIN code, order processing and product availability. A confirmed estimate should be shown at checkout after serviceability is checked."],
+            ["How are the products made?", "Product-specific preparation details should be published from the business-approved product information. We do not make claims about a particular facility or process here."],
+            ["What ingredients do you use in your products?", "Ingredients and allergen declarations should match the approved label for each individual product. Please check the product packaging and confirmed product page."],
+            ["What is the shelf life of the products?", "Shelf life varies by product and batch. Use only the shelf life confirmed on the product label and stored in the live catalogue."],
+            ["Do you use preservatives?", "This depends on the individual product. Please consult its approved ingredient declaration; no blanket claim is made on this website."],
+            ["How can I place a bulk order?", "Contact the business through the configured wholesale contact details to discuss quantity, availability, pricing and delivery."],
+            ["Do you provide corporate gifting?", "Corporate gifting options should be confirmed with the business. Add approved hampers, minimum order quantities and lead times before publishing."],
+            ["Can I order different product weights?", "Available weights are shown on each product page. Options and prices should reflect the current catalogue and inventory."],
+            ["How can I track my order?", "Once order tracking is connected, use the tracking link in your order confirmation or account. Demo tracking is not active."],
+            ["What payment methods are available?", "Payment options depend on the live checkout and payment gateway configuration. Display only methods enabled for the store."],
+            ["Do you deliver across India?", "Delivery is available only in serviceable PIN codes. Enter your PIN code at checkout to confirm availability."]
+        ];
+        let selectedProduct = products[0], selectedVariant = products[0].variants[0], quantity = 1, cart = [], galleryIndex = 0;
+        const $ = id => document.getElementById(id);
+        function rupee(n) { return "₹" + Number(n).toLocaleString("en-IN") }
+        function renderCategories() { $("categoryGrid").innerHTML = categories.map(c => `<a class="category" href="#products"><img loading="lazy" src="${c[1]}" alt="${c[0]} category"><div><h3>${c[0]}</h3><small>${c[2]}</small></div></a>`).join("") }
+        function renderProducts() { $("productGrid").innerHTML = products.map(p => `<article class="product-card"><div class="product-image"><img loading="lazy" src="${p.image}" alt="${p.name}"><span class="tag">${p.tag}</span></div><div class="product-info"><h3>${p.name}</h3><p>${p.category} · pack sizes vary</p><div class="price">${rupee(p.variants[0].price)}</div><div class="product-actions"><button class="btn btn-outline" onclick="selectProduct('${p.id}')">VIEW DETAILS</button><button class="btn" onclick="quickAdd('${p.id}')">ADD TO CART</button></div></div></article>`).join("") }
+        function selectProduct(id) { selectedProduct = products.find(p => p.id === id) || products[0]; selectedVariant = selectedProduct.variants[0]; quantity = 1; galleryIndex = 0; updateDetail(); document.querySelector("#product-detail").scrollIntoView({ behavior: "smooth" }) }
+        function updateDetail() {
+            $("detailName").textContent = selectedProduct.name; $("detailCrumb").textContent = selectedProduct.name; $("detailPrice").textContent = rupee(selectedVariant.price); $("stockText").textContent = selectedVariant.stock > 0 ? `● Demo availability: ${selectedVariant.stock} units shown in sample data` : "Currently unavailable"; $("qtyValue").textContent = quantity; $("stickyQty").textContent = quantity; $("stickyName").textContent = selectedProduct.name; $("stickyWeight").textContent = `${selectedVariant.weight} · ${rupee(selectedVariant.price)}`; $("stickyImage").src = selectedProduct.image;
+            $("weightOptions").innerHTML = selectedProduct.variants.map((v, i) => `<button class="${v.sku === selectedVariant.sku ? 'active' : ''}" onclick="selectVariant('${v.sku}')">${v.weight}</button>`).join("");
+            const pics = [selectedProduct.image, "https://images.unsplash.com/photo-1601303516534-5d4f8e8c4c91?auto=format&fit=crop&w=800&q=85", "https://images.unsplash.com/photo-1604495772376-9657f0035eb5?auto=format&fit=crop&w=800&q=85", "https://images.unsplash.com/photo-1558961363-fa8fdf82db35?auto=format&fit=crop&w=800&q=85"];
+            $("mainGalleryImage").src = pics[galleryIndex] || selectedProduct.image; $("mainGalleryImage").alt = selectedProduct.name + " product gallery image"; $("galleryThumbs").innerHTML = pics.map((im, i) => `<button class="${galleryIndex === i ? 'active' : ''}" onclick="galleryIndex=${i};updateDetail()"><img src="${im}" alt="Gallery view ${i + 1}"></button>`).join("");
+        }
+        function selectVariant(sku) { selectedVariant = selectedProduct.variants.find(v => v.sku === sku) || selectedProduct.variants[0]; updateDetail() }
+        function changeQty(d) { quantity = Math.max(1, Math.min(20, quantity + d)); $("qtyValue").textContent = quantity; $("stickyQty").textContent = quantity }
+        function addCurrentToCart() { const key = selectedProduct.id + "-" + selectedVariant.sku; let found = cart.find(x => x.key === key); if (found) found.qty += quantity; else cart.push({ key, id: selectedProduct.id, name: selectedProduct.name, weight: selectedVariant.weight, sku: selectedVariant.sku, price: selectedVariant.price, qty: quantity, image: selectedProduct.image }); renderCart(); showToast(`${selectedProduct.name} added to your demo cart.`) }
+        function quickAdd(id) { selectProduct(id); addCurrentToCart() }
+        function renderCart() { $("cartCount").textContent = cart.reduce((n, x) => n + x.qty, 0); $("cartContents").innerHTML = cart.length ? cart.map(x => `<div style="display:flex;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);align-items:center"><img src="${x.image}" style="width:58px;height:58px;object-fit:cover"><div style="flex:1"><b>${x.name}</b><p class="small-note">${x.weight} · Qty ${x.qty} · SKU ${x.sku}</p></div><b>${rupee(x.price * x.qty)}</b><button onclick="removeCartItem('${x.key}')" aria-label="Remove item">×</button></div>`).join("") + `<h4 style="text-align:right">Subtotal: ${rupee(cart.reduce((n, x) => n + x.price * x.qty, 0))}</h4>` : '<p>Your cart is empty.</p>' }
+        function removeCartItem(key) { cart = cart.filter(x => x.key !== key); renderCart(); openCart() }
+        function openCart() { $("cartModal").classList.add("open"); renderCart() }
+        function buyNow() { addCurrentToCart(); openCart(); showToast("Review your demo cart. Live checkout is not connected.") }
+        function checkout() { showToast("Checkout requires the live Supabase order flow and Razorpay configuration."); }
+        function openReview() { $("reviewModal").classList.add("open") }
+        function sortReviews() { showToast("Reviews will be sorted after verified reviews are connected.") }
+        function zoomImage() { $("zoomedImage").src = $("mainGalleryImage").src; $("zoomModal").classList.add("open") }
+        function closeModal(id) { $(id).classList.remove("open") }
+        function showToast(msg) { $("toast").textContent = msg; $("toast").classList.add("show"); clearTimeout(window.toastTimer); window.toastTimer = setTimeout(() => $("toast").classList.remove("show"), 3000) }
+        function renderFaq() { $("faqGrid").innerHTML = faqItems.map(f => `<details><summary>${f[0]}</summary><p>${f[1]}</p></details>`).join("") }
+        $("newsletterForm").addEventListener("submit", e => { e.preventDefault(); const email = $("newsletterEmail").value.trim(); if (!email || !$("newsletterEmail").checkValidity()) { $("newsletterMessage").textContent = "Enter a valid email address."; return } $("newsletterMessage").textContent = "Thanks! Newsletter subscription needs to be connected to the store backend before it can be saved."; showToast("Email validated. Subscription is not saved in this demo.") });
+        $("year").textContent = new Date().getFullYear();
+        renderCategories(); renderProducts(); renderFaq(); updateDetail(); renderCart();
+    </script>
+</body>
+
+</html>
